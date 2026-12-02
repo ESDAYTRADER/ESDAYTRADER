@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Стратегия на ES — результаты</title>
+<title>ES Day Trader — results</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,14 @@ body{background:radial-gradient(900px 420px at 90% -5%,rgba(201,169,106,.10),tra
 header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--line)}
 .brand{font:500 13px "IBM Plex Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .brand::before{content:"";display:inline-block;width:28px;height:1px;background:var(--brass);vertical-align:middle;margin-right:14px}
-.meta{color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.meta{color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-left:auto}
+.lang{display:flex;align-self:center;margin-left:28px}
+.lang button{position:relative;background:none;border:0;color:var(--mute);font:500 11px "IBM Plex Sans",sans-serif;letter-spacing:.2em;padding:5px 12px;cursor:pointer}
+.lang button + button{border-left:1px solid var(--line)}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{color:var(--ink)}
+.lang button[aria-pressed="true"]::after{content:"";position:absolute;left:12px;right:8px;bottom:0;height:1px;background:var(--brass)}
+.lang button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .hero{padding:44px 0 14px}
 .hero + h2{margin-top:26px}
 .eyebrow{color:var(--brass);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
@@ -203,7 +210,10 @@ html{-webkit-text-size-adjust:100%}
   #cap{grid-template-columns:repeat(2,1fr)}
   .rgrid.two{grid-template-columns:1fr}
   body{padding:0 14px 36px}
-  header{padding:18px 0}
+  header{padding:18px 0;align-items:center}
+  .brand{flex:1}
+  .lang{margin-left:0}
+  .meta{order:3;flex-basis:100%;margin:2px 0 0}
   .brand span{display:block;margin:2px 0 0}
   .hero{padding:28px 0 18px;gap:10px}
   .chartwrap{padding:12px 8px 8px}
@@ -223,13 +233,14 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
 <header>
   <div class="brand">ES Day Trader</div>
   <div class="meta">Intraday Scalping Strategy</div>
+  <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div>
 </header>
 
 <section class="hero">
   <div class="result">
     <div class="rtop">
       <div class="rleft">
-        <div class="rl"><span>Результат</span><details class="instbox" id="instbox"><summary class="tag"><b id="curInst"></b><i class="chev"></i></summary><div class="groups" id="insts"></div></details><em class="rinst" id="rinst"></em></div>
+        <div class="rl"><span data-i="result">Result</span><details class="instbox" id="instbox"><summary class="tag"><b id="curInst"></b><i class="chev"></i></summary><div class="groups" id="insts"></div></details><em class="rinst" id="rinst"></em></div>
         <div class="numrow"><div class="num" id="total">—</div><div class="tk" id="tk"></div></div>
         <div class="status" id="status"></div>
       </div>
@@ -242,27 +253,27 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
 
 
 
-<h2 class="dh">Общая статистика</h2>
+<h2 class="dh" data-i="hStats">Overall statistics</h2>
 <dl class="grid" id="stats"></dl>
-<div class="subhead dh"><span>По периодам</span><div class="tabs" id="sTabs"></div><em class="snote" id="snote"></em></div>
+<div class="subhead dh"><span data-i="byPeriod">By period</span><div class="tabs" id="sTabs"></div><em class="snote" id="snote"></em></div>
 <dl class="grid" id="dstats"></dl>
 
-<h2 class="dh">Детальная инфографика</h2>
-<section class="chartwrap" aria-label="График результатов">
+<h2 class="dh" data-i="hCharts">Detailed charts</h2>
+<section class="chartwrap" data-ia="ariaSec" aria-label="Results chart">
   <div class="tabs" id="tabs"></div>
   <div class="tabs" id="mtabs"></div>
-  <svg id="chart" viewBox="0 0 1000 380" role="img" aria-label="График P&L"></svg>
-  <svg id="dd" viewBox="0 0 1000 90" role="img" aria-label="Просадка"></svg>
+  <svg id="chart" viewBox="0 0 1000 380" role="img" data-ia="ariaChart" aria-label="P&amp;L chart"></svg>
+  <svg id="dd" viewBox="0 0 1000 90" role="img" data-ia="ariaDd" aria-label="Drawdown"></svg>
   <div class="tip num" id="tip"></div>
   <div class="tip num" id="tip2"></div>
 </section>
 <pre class="status" id="debug" style="white-space:pre-wrap;display:none"></pre>
 
-<h2 class="dh">Календарь P&amp;L</h2>
+<h2 class="dh" data-i="hCal">P&amp;L calendar</h2>
 <div class="tabs" id="calTabs"></div>
 <div class="cal" id="cal"></div>
 
-<h2 class="dh">Детальная таблица</h2>
+<h2 class="dh" data-i="hTable">Detailed table</h2>
 <div class="tabs" id="tblTabs"></div>
 <div class="tablewrap"><table class="num"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
 
@@ -283,50 +294,106 @@ const CONFIG = {
   capital: 0,             // размер счёта в $. Если указать, рядом с $ покажется доходность в %
   periodsPerYear: 252,
   updateNY: { h: 12, m: 0 },   // обновление раз в сутки в это время по Нью-Йорку
-  // Шапка сайта. Тексты, инструменты, стоп/тейк по каждому инструменту — всё меняется здесь.
-  strategy: {
-    eyebrow: "Торговая стратегия",
-    name: "ES Day Trader",
-    typeLabel: "Тип торговли",
-    ledeMain: "Внутридневной скальпинг",
-    executionLabel: "Подход к исполнению",
-    execution: "Дискреционное исполнение по системным правилам",
-    live: { sym: "ES", name: "E-mini S&P 500" },   // инструмент, по которому показаны результаты
-    terms: [["TP", "10 тиков ($125)"], ["SL", "20 тиков ($250)"]],
+  // Инструмент, по которому показаны результаты, и список рынков для выпадающего списка.
+  // Тексты (RU/EN) лежат в словаре TX ниже; здесь только тикеры. Строка: [ключ подписи, [тикеры], true — добавить «etc.»]
+  live: { sym: "ES", name: "E-mini S&P 500" },
+  universe: [
+    { key: "fut", rows: [["idx", ["NQ", "YM", "FDAX", "FESX"]], ["met", ["GC", "SI", "CL"]], ["fx", ["6E", "6B"]], ["bond", ["FGBL", "FBTP", "FOAT"]]] },
+    { key: "opt", rows: [["idx", ["SPX", "NDX", "RUT", "XSP"]], ["etf", ["SPY", "QQQ", "IWM", "XLF", "IBIT"]],
+      ["stk", ["NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AVGO", "AMD", "NFLX", "PLTR", "COIN", "MSTR", "MU", "INTC", "JPM", "BA", "ORCL"], true]] }
+  ]
+};
+
+/* ===== ЯЗЫКИ: EN (по умолчанию) и RU ===== */
+const TX = {
+  en: {
+    htmlLang: "en", title: "ES Day Trader — results",
+    result: "Result", rinst: n => `(${n} futures)`, periodLabel: "Period", upd: "(data updates once a day)",
+    hStats: "Overall statistics", byPeriod: "By period", snote: "(completed periods only)",
+    hCharts: "Detailed charts", hCal: "P&L calendar", hTable: "Detailed table",
+    ariaSec: "Results chart", ariaChart: "P&L chart", ariaDd: "Drawdown",
+    typeLabel: "Trading style", type: "Intraday scalping",
+    execLabel: "Execution approach", exec: "Discretionary execution within systematic rules",
+    termsLabel: "Trade parameters", terms: [["TP", "10 ticks ($125)"], ["SL", "20 ticks ($250)"]],
+    specs: [["Trading window", "09:30–11:00 ET, NY"], ["Position size", "1 contract, no reinvestment"], ["Tick value", "$12.50"], ["Commission", "$4 per trade, deducted"]],
+    scaleCaption: "Potential instruments and markets for scaling the strategy",
+    theses: [
+      ["Core", "The base strategy trades ES; results are published daily."],
+      ["Potential", "The approach can be applied to other liquid instruments: CME and Eurex futures, 0DTE options."],
+      ["Required", "Separate research for each instrument: price behavior, volatility profile, parameter calibration (quantitative research)."],
+      ["Audience", "Hedge funds, family offices, investment funds, proprietary trading firms."]
+    ],
+    fut: { title: "Futures", note: "CME Group · Eurex", idx: "Indices", met: "Metals & oil", fx: "Currencies", bond: "Bonds" },
+    opt: { title: "0DTE options", note: "US exchanges · OCC clearing", idx: "Indices", etf: "ETFs", stk: "Stocks" },
+    more: "etc.",
+    units: {
+      day:   { tab: "Days",   avg: "Average day",   pos: "Winning days",   best: "Best day",   worst: "Worst day",   col: "Day" },
+      week:  { tab: "Weeks",  avg: "Average week",  pos: "Winning weeks",  best: "Best week",  worst: "Worst week",  col: "Week of" },
+      month: { tab: "Months", avg: "Average month", pos: "Winning months", best: "Best month", worst: "Worst month", col: "Month" }
+    },
+    stat: { total: "Total result", mdd: "Max drawdown", pf: "Profit factor", sharpe: "Sharpe ratio", sortino: "Sortino ratio", days: "Trading days", trades: "Total trades", wins: "Winning trades", losses: "Losing trades", ticks: "Result in ticks" },
+    mon: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    mon3: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    monFull: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+    dow: ["Mon","Tue","Wed","Thu","Fri"],
+    dateS: t => { const d = new Date(t); return `${d.getUTCDate()} ${TX.en.mon[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`; },
+    dateL: t => { const d = new Date(t); return `${d.getUTCDate()} ${TX.en.mon[d.getUTCMonth()]} ${d.getUTCFullYear()}`; },
+    forPeriod: "period P&L", tradesW: "trades", ticksW: "ticks", totalW: "total", tradesShort: "trades",
+    winOf: (w, t) => `${w} of ${t} trades`,
+    wkHead: ["Week", "Result for each day of the week", "Total", "Trades · win"],
+    noTrades: "no trades", winDays: (w, n) => `Winning days ${w} of ${n}`, weeksN: n => `weeks · ${n}`, partial: "in progress",
+    notes: { demoUrl: "Demo data. Paste the CSV link into CONFIG.sheetCsvUrl.", fetch: "Could not load the sheet. Check that it is published as CSV.", demo: "Demo data." },
+    errRead: p => `Could not read the data from the sheet${p ? ": " + p : ""}. Open the page with ?debug for diagnostics.`,
+    disclaimer: "Results are obtained from retrospective testing (backtesting) on historical data and are not the results of actual trading. Such results have limitations: they are determined with hindsight and may not reflect the effects of slippage, liquidity, execution delays and other market conditions. Past performance is not indicative of future results. Trading futures involves a high level of risk, including the risk of losing all invested funds. The materials are for informational purposes only and do not constitute individual investment advice, an offer, or a solicitation to buy any financial instruments or services."
+  },
+  ru: {
+    htmlLang: "ru", title: "ES Day Trader — результаты",
+    result: "Результат", rinst: n => `(Фьючерс на ${n})`, periodLabel: "Период", upd: "(данные обновляются раз в сутки)",
+    hStats: "Общая статистика", byPeriod: "По периодам", snote: "(учитываются только завершённые периоды)",
+    hCharts: "Детальная инфографика", hCal: "Календарь P&L", hTable: "Детальная таблица",
+    ariaSec: "График результатов", ariaChart: "График P&L", ariaDd: "Просадка",
+    typeLabel: "Тип торговли", type: "Внутридневной скальпинг",
+    execLabel: "Подход к исполнению", exec: "Дискреционное исполнение по системным правилам",
+    termsLabel: "Условия сделки", terms: [["TP", "10 тиков ($125)"], ["SL", "20 тиков ($250)"]],
     specs: [["Торговое окно", "09:30–11:00 ET, NY"], ["Объём", "1 контракт, без реинвестирования"], ["Стоимость тика", "$12,50"], ["Комиссия", "$4 за сделку, учтена"]],
     scaleCaption: "Потенциальные инструменты и рынки для масштабирования стратегии",
-    scaleTheses: [
+    theses: [
       ["Основа", "Базовая стратегия по ES, результаты публикуются ежедневно."],
       ["Потенциал", "Подход может быть применён к другим ликвидным инструментам: фьючерсам CME и Eurex, опционам 0DTE."],
       ["Что требуется", "Отдельное исследование каждого инструмента: поведение цены, профиль волатильности, подбор параметров (quantitative research)."],
       ["Для кого", "Хедж-фонды, family office, инвестиционные фонды, проп-трейдинговые компании."]
     ],
-    // строка: [подпись, [тикеры], "хвост" (необязательно)]
-    scaleCols: [
-      { title: "Фьючерсы", note: "CME Group · Eurex", rows: [
-        ["Индексы", ["NQ", "YM", "FDAX", "FESX"]],
-        ["Металлы и нефть", ["GC", "SI", "CL"]],
-        ["Валюты", ["6E", "6B"]],
-        ["Облигации", ["FGBL", "FBTP", "FOAT"]]
-      ] },
-      { title: "Опционы 0DTE", note: "Биржи США · клиринг OCC", rows: [
-        ["Индексы", ["SPX", "NDX", "RUT", "XSP"]],
-        ["ETF", ["SPY", "QQQ", "IWM", "XLF", "IBIT"]],
-        ["Акции", ["NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AVGO", "AMD", "NFLX", "PLTR", "COIN", "MSTR", "MU", "INTC", "JPM", "BA", "ORCL"], "и др."]
-      ] }
-    ]
-  },
-  disclaimer: "Результаты получены в ходе ретроспективного тестирования (бэктеста) на исторических данных и не являются результатами реальной торговли. Такие результаты имеют ограничения: они определены постфактум и могут не отражать влияние проскальзывания, ликвидности, задержек исполнения и иных рыночных условий. Прошлые результаты не гарантируют будущей доходности. Торговля фьючерсами сопряжена с высоким риском, включая риск потери всех вложенных средств. Материалы носят исключительно информационный характер и не являются индивидуальной инвестиционной рекомендацией, офертой или предложением приобрести какие-либо финансовые инструменты или услуги."
+    fut: { title: "Фьючерсы", note: "CME Group · Eurex", idx: "Индексы", met: "Металлы и нефть", fx: "Валюты", bond: "Облигации" },
+    opt: { title: "Опционы 0DTE", note: "Биржи США · клиринг OCC", idx: "Индексы", etf: "ETF", stk: "Акции" },
+    more: "и др.",
+    units: {
+      day:   { tab: "Дни",    avg: "Средний день",   pos: "Прибыльных дней",    best: "Лучший день",    worst: "Худший день",    col: "День" },
+      week:  { tab: "Недели", avg: "Средняя неделя", pos: "Прибыльных недель",  best: "Лучшая неделя",  worst: "Худшая неделя",  col: "Неделя с" },
+      month: { tab: "Месяцы", avg: "Средний месяц",  pos: "Прибыльных месяцев", best: "Лучший месяц",   worst: "Худший месяц",   col: "Месяц" }
+    },
+    stat: { total: "Общий результат", mdd: "Макс. просадка", pf: "Profit factor", sharpe: "Коэффициент Шарпа", sortino: "Коэффициент Сортино", days: "Торговых дней", trades: "Всего сделок", wins: "Прибыльных сделок", losses: "Убыточных сделок", ticks: "Результат в тиках" },
+    mon: ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],
+    mon3: ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],
+    monFull: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+    dow: ["Пн","Вт","Ср","Чт","Пт"],
+    dateS: t => { const d = new Date(t); return `${d2(d.getUTCDate())}.${d2(d.getUTCMonth() + 1)}.${String(d.getUTCFullYear()).slice(2)}`; },
+    dateL: t => TX.ru.dateS(t),
+    forPeriod: "за период", tradesW: "сделок", ticksW: "тиков", totalW: "всего", tradesShort: "сд.",
+    winOf: (w, t) => `${w} из ${t} сделок`,
+    wkHead: ["Неделя", "Результат каждого дня недели", "Итог", "Сделки · win"],
+    noTrades: "нет сделок", winDays: (w, n) => `Прибыльных дней ${w} из ${n}`, weeksN: n => `недели · ${n}`, partial: "неполный",
+    notes: { demoUrl: "Демо-данные. Вставьте ссылку на CSV в CONFIG.sheetCsvUrl.", fetch: "Не удалось загрузить таблицу. Проверьте, что лист опубликован в формате CSV.", demo: "Демо-данные." },
+    errRead: p => `Не удалось прочитать данные из таблицы${p ? ": " + p : ""}. Откройте страницу с ?debug для диагностики.`,
+    disclaimer: "Результаты получены в ходе ретроспективного тестирования (бэктеста) на исторических данных и не являются результатами реальной торговли. Такие результаты имеют ограничения: они определены постфактум и могут не отражать влияние проскальзывания, ликвидности, задержек исполнения и иных рыночных условий. Прошлые результаты не гарантируют будущей доходности. Торговля фьючерсами сопряжена с высоким риском, включая риск потери всех вложенных средств. Материалы носят исключительно информационный характер и не являются индивидуальной инвестиционной рекомендацией, офертой или предложением приобрести какие-либо финансовые инструменты или услуги."
+  }
 };
+const LANGS = ["en", "ru"];
+let LANG = "en", uiNote = "", uiErr = null;
+try { const q = new URLSearchParams(location.search).get("lang"), st = localStorage.getItem("es_lang"); LANG = LANGS.includes(q) ? q : LANGS.includes(st) ? st : "en"; } catch (e) {}
+const L = () => TX[LANG], U = () => TX[LANG].units;
 /* ===================== */
 
 const $ = id => document.getElementById(id);
-const MON = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
-const UNITS = {
-  day:   { tab: "Дни",    avg: "Средний день",    pos: "Прибыльных дней",    best: "Лучший день",    worst: "Худший день",    col: "День" },
-  week:  { tab: "Недели", avg: "Средняя неделя",  pos: "Прибыльных недель",  best: "Лучшая неделя",  worst: "Худшая неделя",  col: "Неделя с" },
-  month: { tab: "Месяцы", avg: "Средний месяц",   pos: "Прибыльных месяцев", best: "Лучший месяц",   worst: "Худший месяц",   col: "Месяц" }
-};
 let days = [], view = "day";
 const cap = CONFIG.capital > 0;
 const sign = v => (v >= 0 ? "+" : "−");
@@ -335,7 +402,7 @@ const pctS = v => sign(v) + Math.abs(v / CONFIG.capital * 100).toFixed(2) + "%";
 const val = v => money(v) + (cap ? `<small>${pctS(v)}</small>` : "");
 const cls = v => (v >= 0 ? "pos" : "neg");
 const d2 = n => String(n).padStart(2, "0");
-const fmtDate = t => { const d = new Date(t); return `${d2(d.getUTCDate())}.${d2(d.getUTCMonth() + 1)}.${String(d.getUTCFullYear()).slice(2)}`; };
+const fmtDate = t => L().dateS(t), fmtDateL = t => L().dateL(t);
 
 /* ---------- время обновления (12:00 Нью-Йорк) ---------- */
 function nyOffset(ts) {
@@ -447,7 +514,7 @@ function periods(kind) {
   }
   return [...map.values()].map(p => ({
     ...p,
-    label: kind === "week" ? fmtDate(p.key) : MON[new Date(p.key).getUTCMonth()] + " " + String(new Date(p.key).getUTCFullYear()).slice(2)
+    label: kind === "week" ? fmtDate(p.key) : L().mon[new Date(p.key).getUTCMonth()] + " " + String(new Date(p.key).getUTCFullYear()).slice(2)
   }));
 }
 
@@ -585,10 +652,10 @@ function hover(n, x, specs) {
 const tickS = v => sign(v) + Math.abs(+v.toFixed(1)).toLocaleString("en-US");
 function tradeItems() {
   const sum = k => days.reduce((a, d) => a + (d[k] || 0), 0), out = [], tr = sum("trades");
-  if (has.trades) out.push(["Всего сделок", tr.toLocaleString("en-US"), ""]);
-  if (has.win) out.push(["Прибыльных сделок", sum("win").toLocaleString("en-US") + (tr ? `<small>${(sum("win") / tr * 100).toFixed(1)}%</small>` : ""), ""]);
-  if (has.loss) out.push(["Убыточных сделок", sum("loss").toLocaleString("en-US") + (tr ? `<small>${(sum("loss") / tr * 100).toFixed(1)}%</small>` : ""), ""]);
-  if (has.ticks) out.push(["Результат в тиках", tickS(sum("ticks")), cls(sum("ticks"))]);
+  if (has.trades) out.push([L().stat.trades, tr.toLocaleString("en-US"), ""]);
+  if (has.win) out.push([L().stat.wins, sum("win").toLocaleString("en-US") + (tr ? `<small>${(sum("win") / tr * 100).toFixed(1)}%</small>` : ""), ""]);
+  if (has.loss) out.push([L().stat.losses, sum("loss").toLocaleString("en-US") + (tr ? `<small>${(sum("loss") / tr * 100).toFixed(1)}%</small>` : ""), ""]);
+  if (has.ticks) out.push([L().stat.ticks, tickS(sum("ticks")), cls(sum("ticks"))]);
   return out;
 }
 function alignNote() {   // строка «данные обновляются…» начинается там же, где первая цифра суммы
@@ -604,8 +671,8 @@ function stats(P) {
   let PP = statView === "day" && has.trades ? P.filter(p => p.trades > 0) : P;
   const full = PP.filter(done), cut = full.length > 0 && full.length < PP.length;   // текущий неполный период в худший/лучший не попадает
   if (cut) PP = full;
-  $("snote").textContent = cut ? "(учитываются только завершённые периоды)" : "";
-  const u = UNITS[statView], v = PP.map(p => p.pnl), dv = td.map(d => d.pnl), n = dv.length;
+  $("snote").textContent = cut ? L().snote : "";
+  const u = U()[statView], v = PP.map(p => p.pnl), dv = td.map(d => d.pnl), n = dv.length;
   const total = dv.reduce((a, b) => a + b, 0);
   let c = 0, peak = 0, mdd = 0;
   for (const x of dv) { c += x; peak = Math.max(peak, c); mdd = Math.min(mdd, c - peak); }
@@ -616,12 +683,12 @@ function stats(P) {
   const extra = tradeItems();
   const tile = ([a, b, c2]) => `<div><dt>${a}</dt><dd class="num ${c2}">${b}</dd></div>`;
   const fixed = [   // не зависят от выбранного периода
-    ["Общий результат", val(total), cls(total)],
-    ["Макс. просадка", val(mdd), "neg"],
-    ["Profit factor", loss ? (gain / loss).toFixed(2) : "—", ""],
-    ["Коэффициент Шарпа", sd ? (mean / sd * k).toFixed(2) : "—", ""],
-    ["Коэффициент Сортино", down ? (mean / down * k).toFixed(2) : "—", ""],
-    ["Торговых дней", String(n), ""],
+    [L().stat.total, val(total), cls(total)],
+    [L().stat.mdd, val(mdd), "neg"],
+    [L().stat.pf, loss ? (gain / loss).toFixed(2) : "—", ""],
+    [L().stat.sharpe, sd ? (mean / sd * k).toFixed(2) : "—", ""],
+    [L().stat.sortino, down ? (mean / down * k).toFixed(2) : "—", ""],
+    [L().stat.days, String(n), ""],
     ...extra
   ];
   const dynamic = [   // меняются с кнопками Дни / Недели / Месяцы
@@ -636,13 +703,13 @@ function stats(P) {
   alignNote();
   const tk = days.reduce((a, d) => a + (d.ticks || 0), 0);   // общее число тиков рядом с итоговой суммой
   $("tk").innerHTML = has.ticks ? `<span>Total ticks</span><b class="${cls(tk)}">${tickS(tk)}</b>` : "";
-  $("sTabs").innerHTML = Object.entries(UNITS).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === statView}">${x.tab}</button>`).join("");
-  $("period").textContent = `${fmtDate(days[0].t)} – ${fmtDate(days[days.length - 1].t)}`;
+  $("sTabs").innerHTML = Object.entries(U()).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === statView}">${x.tab}</button>`).join("");
+  $("period").textContent = `${fmtDateL(days[0].t)} – ${fmtDateL(days[days.length - 1].t)}`;
 }
 let tblView = "day";
 function tables() {
-  const u = UNITS[tblView];
-  $("tblTabs").innerHTML = Object.entries(UNITS).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === tblView}">${x.tab}</button>`).join("");
+  const u = U()[tblView];
+  $("tblTabs").innerHTML = Object.entries(U()).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === tblView}">${x.tab}</button>`).join("");
   const cols = [[u.col, null], ["Trades", "trades"], ["Win", "win"], ["Loss", "loss"], ["Win rate", "wr"], ["Total ticks", "ticks"]].filter(c => !c[1] || (c[1] === "wr" ? has.win && has.trades : has[c[1]]));
   $("thead").innerHTML = `<tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}<th>P&L, $</th><th>Cum. P&L, $</th>${cap ? "<th>%</th>" : ""}</tr>`;
   let cc = 0; const all = periods(tblView).map(p => ({ ...p, cum: (cc += p.pnl) }));
@@ -653,14 +720,11 @@ function tables() {
 $("sTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { statView = b.dataset.v; stats(periods(statView)); } });
 /* ---------- календарь P&L: недели / дни / месяцы ---------- */
 let calView = "day", calMonth = null;
-const MONF = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-const MON3 = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
-const DOW = ["Пн","Вт","Ср","Чт","Пт"];
 const mkey = t => { const d = new Date(t); return d.getUTCFullYear() + "-" + d2(d.getUTCMonth() + 1); };
-const mlabel = k => { const [y, m] = k.split("-"); return MONF[+m - 1] + " " + y; };
+const mlabel = k => { const [y, m] = k.split("-"); return L().monFull[+m - 1] + " " + y; };
 const tintC = (v, mx) => { const a = (0.08 + Math.min(Math.abs(v) / mx, 1) * 0.26).toFixed(2); return v >= 0 ? `rgba(111,195,160,${a})` : `rgba(217,128,107,${a})`; };
 const wkStart = t => t - ((new Date(t).getUTCDay() + 6) % 7) * 864e5;
-const wkRange = m => { const a = new Date(m), b = new Date(m + 4 * 864e5); return a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()}–${b.getUTCDate()} ${MON3[b.getUTCMonth()]}` : `${a.getUTCDate()} ${MON3[a.getUTCMonth()]} – ${b.getUTCDate()} ${MON3[b.getUTCMonth()]}`; };
+const wkRange = m => { const a = new Date(m), b = new Date(m + 4 * 864e5); return a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()}–${b.getUTCDate()} ${L().mon3[b.getUTCMonth()]}` : `${a.getUTCDate()} ${L().mon3[a.getUTCMonth()]} – ${b.getUTCDate()} ${L().mon3[b.getUTCMonth()]}`; };
 const sumOf = (ds, k) => ds.reduce((a, d) => a + (d ? d[k] || 0 : 0), 0);
 const monthKeys = () => [...new Set(days.map(d => mkey(d.t)))];
 function calWeeksData() {   // неделя Пн–Пт относится к месяцу, в котором она началась
@@ -673,14 +737,14 @@ const maxDay = () => Math.max(...days.map(d => Math.abs(d.pnl)), 1) * 0.8;
 function calWeeks() {
   const mx = maxDay(), groups = new Map();
   for (const [m, ds] of calWeeksData()) { const k = mkey(m); if (!groups.has(k)) groups.set(k, []); groups.get(k).push([m, ds]); }
-  let h = `<div class="wk-h"><span>Неделя</span><span>Результат каждого дня недели</span><span>Итог</span>${has.trades ? "<span>Сделки · win</span>" : ""}</div>`;
+  let h = `<div class="wk-h">${L().wkHead.slice(0, 3).map(x => `<span>${x}</span>`).join("")}${has.trades ? `<span>${L().wkHead[3]}</span>` : ""}</div>`;
   for (const [k, ws] of [...groups.entries()].reverse()) {
     const mt = ws.reduce((a, [, ds]) => a + sumOf(ds, "pnl"), 0);
     h += `<div class="wk-m"><span>${mlabel(k)}</span><span class="${cls(mt)}">${money(mt)}</span></div>`;
     for (const [m, ds] of ws.slice().reverse()) {
       const pnl = sumOf(ds, "pnl"), tr = sumOf(ds, "trades"), wn = sumOf(ds, "win");
-      const cells = ds.map((d, i) => !d || (has.trades && !d.trades) ? `<div class="dc off"><span>${DOW[i]}</span><b>—</b></div>` : `<div class="dc" style="background:${tintC(d.pnl, mx)}"><span>${DOW[i]}</span><b class="${cls(d.pnl)}">${money(d.pnl)}</b></div>`).join("");
-      h += `<div class="wk"><div class="wk-l">${wkRange(m)}</div><div class="wk-d">${cells}</div><div class="wk-t ${cls(pnl)}">${money(pnl)}</div>${has.trades ? `<div class="wk-s">${tr} сд.${has.win && tr ? ` · ${Math.round(wn / tr * 100)}% win` : ""}</div>` : ""}</div>`;
+      const cells = ds.map((d, i) => !d || (has.trades && !d.trades) ? `<div class="dc off"><span>${L().dow[i]}</span><b>—</b></div>` : `<div class="dc" style="background:${tintC(d.pnl, mx)}"><span>${L().dow[i]}</span><b class="${cls(d.pnl)}">${money(d.pnl)}</b></div>`).join("");
+      h += `<div class="wk"><div class="wk-l">${wkRange(m)}</div><div class="wk-d">${cells}</div><div class="wk-t ${cls(pnl)}">${money(pnl)}</div>${has.trades ? `<div class="wk-s">${tr} ${L().tradesShort}${has.win && tr ? ` · ${Math.round(wn / tr * 100)}% win` : ""}</div>` : ""}</div>`;
     }
   }
   return `<div class="cal-scroll">${h}</div>`;
@@ -693,7 +757,7 @@ function calDays() {
   const first = Date.UTC(y, m - 1, 1), last = Date.UTC(y, m, 0);
   const md = days.filter(d => mkey(d.t) === calMonth), mt = sumOf(md, "pnl");
   const traded = md.filter(d => !has.trades || d.trades > 0), wins = traded.filter(d => d.pnl > 0).length;
-  let cells = DOW.map(w => `<div class="cm-w">${w}</div>`).join("") + `<div class="cm-w br">Неделя</div>`;
+  let cells = L().dow.map(w => `<div class="cm-w">${w}</div>`).join("") + `<div class="cm-w br">${L().wkHead[0]}</div>`;
   for (let mon = wkStart(first); mon <= last; mon += 7 * 864e5) {
     let row = "", wt = 0, any = false;
     for (let i = 0; i < 5; i++) {
@@ -701,13 +765,13 @@ function calDays() {
       if (t < first || t > last) { row += `<div class="cm-c e"></div>`; continue; }
       any = true;
       const d = dmap.get(t), n = new Date(t).getUTCDate();
-      if (!d || (has.trades && !d.trades)) { row += `<div class="cm-c h"><div class="a"><span>${n}</span></div><div>нет сделок</div></div>`; continue; }
+      if (!d || (has.trades && !d.trades)) { row += `<div class="cm-c h"><div class="a"><span>${n}</span></div><div>${L().noTrades}</div></div>`; continue; }
       wt += d.pnl;
-      row += `<div class="cm-c" style="background:${tintC(d.pnl, mx)}"><div class="a"><span>${n}</span>${has.trades ? `<span>${d.trades} сд.</span>` : ""}</div><div class="v ${cls(d.pnl)}">${money(d.pnl)}</div></div>`;
+      row += `<div class="cm-c" style="background:${tintC(d.pnl, mx)}"><div class="a"><span>${n}</span>${has.trades ? `<span>${d.trades} ${L().tradesShort}</span>` : ""}</div><div class="v ${cls(d.pnl)}">${money(d.pnl)}</div></div>`;
     }
     if (any) cells += row + `<div class="cm-c t"><div class="a"><span>${wkRange(mon)}</span></div><div class="v ${cls(wt)}">${money(wt)}</div></div>`;
   }
-  return `<div class="cm-h"><button data-nav="-1" ${idx === 0 ? "disabled" : ""}>‹</button><span class="cm-t">${mlabel(calMonth)}</span><button data-nav="1" ${idx === keys.length - 1 ? "disabled" : ""}>›</button><span class="cm-n">Прибыльных дней ${wins} из ${traded.length}</span><span class="cm-s ${cls(mt)}">${money(mt)}</span></div><div class="cm-g">${cells}</div>`;
+  return `<div class="cm-h"><button data-nav="-1" ${idx === 0 ? "disabled" : ""}>‹</button><span class="cm-t">${mlabel(calMonth)}</span><button data-nav="1" ${idx === keys.length - 1 ? "disabled" : ""}>›</button><span class="cm-n">${L().winDays(wins, traded.length)}</span><span class="cm-s ${cls(mt)}">${money(mt)}</span></div><div class="cm-g">${cells}</div>`;
 }
 
 function calMonths() {
@@ -717,13 +781,13 @@ function calMonths() {
     const wi = weeks.filter(([mon]) => mkey(mon) === k).map(([mon, ds]) => ({ r: wkRange(mon), v: sumOf(ds, "pnl"), tr: sumOf(ds, "trades") })), ws = wi.map(x => x.v);
     const up = Math.max(...ws.filter(x => x > 0), 0), dn = Math.max(...ws.filter(x => x < 0).map(Math.abs), 0), range = (up + dn) || 1, H = 40, base = dn / range * H;   // нулевая линия: плюс выше, минус ниже
     const part = Date.UTC(y, m, 1) > todayS;
-    return `<button class="cmt" data-m="${k}"><div class="n">${MONF[m - 1]}${part ? " · неполный" : ""}</div><div class="v ${cls(v)}">${money(v)}</div><div class="bars"><u style="bottom:${base}px"></u>${ws.map((x, j) => { const h = Math.max(3, Math.abs(x) / range * H); return `<span data-t="${wi[j].r}: ${money(x)}${has.trades ? ` · ${wi[j].tr} сд.` : ""}"><i style="height:${h}px;bottom:${x >= 0 ? base : base - h}px;background:${x >= 0 ? "var(--gain)" : "var(--loss)"}"></i></span>`; }).join("")}</div><div class="s">недели · ${ws.length}</div></button>`;
+    return `<button class="cmt" data-m="${k}"><div class="n">${L().monFull[m - 1]}${part ? " · " + L().partial : ""}</div><div class="v ${cls(v)}">${money(v)}</div><div class="bars"><u style="bottom:${base}px"></u>${ws.map((x, j) => { const h = Math.max(3, Math.abs(x) / range * H); return `<span data-t="${wi[j].r}: ${money(x)}${has.trades ? ` · ${wi[j].tr} ${L().tradesShort}` : ""}"><i style="height:${h}px;bottom:${x >= 0 ? base : base - h}px;background:${x >= 0 ? "var(--gain)" : "var(--loss)"}"></i></span>`; }).join("")}</div><div class="s">${L().weeksN(ws.length)}</div></button>`;
   });
   return `<div class="cmo">${tiles.join("")}</div>`;
 }
 
 function renderCal() {
-  $("calTabs").innerHTML = Object.entries(UNITS).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === calView}">${x.tab}</button>`).join("");
+  $("calTabs").innerHTML = Object.entries(U()).map(([k, x]) => `<button data-v="${k}" aria-pressed="${k === calView}">${x.tab}</button>`).join("");
   $("cal").innerHTML = calView === "week" ? calWeeks() : calView === "day" ? calDays() : calMonths();
 }
 $("calTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { calView = b.dataset.v; renderCal(); } });
@@ -746,15 +810,15 @@ function render() {
   let c = 0; const cum = P.map(p => (c += p.pnl));
   let ct = 0; const cumT = P.map(p => (ct += p.ticks || 0));
   const tkp = v => has.ticks ? ` <span class="tkp">(${v ? tickS(v) : "0"} ticks)</span>` : "";
-  const det = p => `<small>${p.trades ? `${p.trades} сделок · ${p.win} win · ${p.loss} loss` : ""}</small>`;
-  if (metric === "cum") lineChart(P, cum, { dd: view === "day", yFmt: axisNum, unit: "$", cumT: has.ticks ? cumT : null, tip: i => `${P[i].label}: <b class="${cls(cum[i])}">${money(cum[i])}</b>${tkp(cumT[i])}<small>за период ${money(P[i].pnl)}${tkp(P[i].ticks)}</small>` });
+  const det = p => `<small>${p.trades ? `${p.trades} ${L().tradesW} · ${p.win} win · ${p.loss} loss` : ""}</small>`;
+  if (metric === "cum") lineChart(P, cum, { dd: view === "day", yFmt: axisNum, unit: "$", cumT: has.ticks ? cumT : null, tip: i => `${P[i].label}: <b class="${cls(cum[i])}">${money(cum[i])}</b>${tkp(cumT[i])}<small>${L().forPeriod} ${money(P[i].pnl)}${tkp(P[i].ticks)}</small>` });
   if (metric === "pnl") barChart(P, { stack: p => [[p.pnl, p.pnl >= 0 ? GAIN : LOSS]], label: p => Math.round(p.pnl), hv: p => p.pnl, yFmt: axisNum, legend: "$", tip: i => `${P[i].label}: <b class="${cls(P[i].pnl)}">${money(P[i].pnl)}</b>${tkp(P[i].ticks)}${det(P[i])}` });
-  if (metric === "ticks") barChart(P, { legend: "ticks", hv: p => p.ticks, stack: p => [[p.ticks, p.ticks >= 0 ? GAIN : LOSS]], label: p => Math.round(p.ticks), tip: i => `${P[i].label}: <b class="${cls(P[i].ticks)}">${tickS(P[i].ticks)}</b> тиков${det(P[i])}` });
-  if (metric === "trades") barChart(P, { legend: "trades", hv: p => p.trades, stack: p => [[p.trades, BRASS]], label: p => p.trades, tip: i => `${P[i].label}: <b>${P[i].trades}</b> сделок<small>${P[i].win} win · ${P[i].loss} loss</small>` });
-  if (metric === "wl") barChart(P, { stack: p => [[p.win, GAIN], [-p.loss, LOSS]], label: p => [p.win, p.loss], yFmt: v => Math.abs(v), legend: "Win ↑ · Loss ↓", tip: i => `${P[i].label}: <b class="pos">${P[i].win}</b> win · <b class="neg">${P[i].loss}</b> loss<small>всего ${P[i].trades}</small>` });
-  if (metric === "wr") barChart(P, { stack: p => [[wrOf(p), BRASS]], label: p => Math.round(wrOf(p)), hv: wrOf, range: [0, 100], yFmt: v => v, legend: "%", tip: i => `${P[i].label}: <b>${wrOf(P[i]).toFixed(0)}%</b><small>${P[i].win} из ${P[i].trades} сделок</small>` });
+  if (metric === "ticks") barChart(P, { legend: "ticks", hv: p => p.ticks, stack: p => [[p.ticks, p.ticks >= 0 ? GAIN : LOSS]], label: p => Math.round(p.ticks), tip: i => `${P[i].label}: <b class="${cls(P[i].ticks)}">${tickS(P[i].ticks)}</b> ${L().ticksW}${det(P[i])}` });
+  if (metric === "trades") barChart(P, { legend: "trades", hv: p => p.trades, stack: p => [[p.trades, BRASS]], label: p => p.trades, tip: i => `${P[i].label}: <b>${P[i].trades}</b> ${L().tradesW}<small>${P[i].win} win · ${P[i].loss} loss</small>` });
+  if (metric === "wl") barChart(P, { stack: p => [[p.win, GAIN], [-p.loss, LOSS]], label: p => [p.win, p.loss], yFmt: v => Math.abs(v), legend: "Win ↑ · Loss ↓", tip: i => `${P[i].label}: <b class="pos">${P[i].win}</b> win · <b class="neg">${P[i].loss}</b> loss<small>${L().totalW} ${P[i].trades}</small>` });
+  if (metric === "wr") barChart(P, { stack: p => [[wrOf(p), BRASS]], label: p => Math.round(wrOf(p)), hv: wrOf, range: [0, 100], yFmt: v => v, legend: "%", tip: i => `${P[i].label}: <b>${wrOf(P[i]).toFixed(0)}%</b><small>${L().winOf(P[i].win, P[i].trades)}</small>` });
   stats(periods(statView));
-  $("tabs").innerHTML = Object.entries(UNITS).map(([k, u]) => `<button data-v="${k}" aria-pressed="${k === view}">${u.tab}</button>`).join("");
+  $("tabs").innerHTML = Object.entries(U()).map(([k, u]) => `<button data-v="${k}" aria-pressed="${k === view}">${u.tab}</button>`).join("");
   $("mtabs").innerHTML = Object.entries(METRICS).filter(([k]) => avail(k)).map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === metric}">${l}</button>`).join("");
 }
 let rt;
@@ -778,10 +842,10 @@ async function load() {
         if (parseCsv(csv).length >= 2) try { localStorage.setItem("es_cache", JSON.stringify({ cutoff: last, csv, at })); } catch (e) {}
       } catch (e) {
         fetchErr = String(e);
-        if (cache) { csv = cache.csv; at = cache.at; } else note = "Не удалось загрузить таблицу. Проверьте, что лист опубликован в формате CSV.";
+        if (cache) { csv = cache.csv; at = cache.at; } else note = "fetch";
       }
     }
-  } else note = "Демо-данные. Вставьте ссылку на CSV в CONFIG.sheetCsvUrl.";
+  } else note = "demoUrl";
   days = csv ? parseCsv(csv) : [];
   const showDebug = () => {
     if (location.search.includes("debug") && !dbg && fetchErr) { $("debug").style.display = "block"; $("debug").textContent = "Диагностика\nОшибка загрузки: " + fetchErr; }
@@ -792,39 +856,61 @@ async function load() {
   };
   if (days.length < 2) {
     if (CONFIG.sheetCsvUrl) {   // реальный сайт: демо-цифры не показываем никогда
-      $("status").textContent = ""; $("err").textContent = note || ("Не удалось прочитать данные из таблицы" + (dbg && dbg.problem ? ": " + dbg.problem : "") + ". Откройте страницу с ?debug для диагностики.");
+      uiNote = ""; uiErr = { key: note, problem: dbg && dbg.problem }; paintStatus();
       document.querySelectorAll(".result, .spec, .chartwrap, .dh, #stats, #dstats, #tblTabs, .tablewrap, #calTabs, .cal").forEach(e => e.style.display = "none");
       showDebug(); setTimeout(load, 10 * 60000); return;
     }
-    days = demoData(); note = note || "Демо-данные.";
+    days = demoData(); note = note || "demo";
   }
   document.querySelectorAll(".result, .spec, .chartwrap, .dh, #stats, #dstats, #tblTabs, .tablewrap, #calTabs, .cal").forEach(e => e.style.display = "");
-  $("err").textContent = ""; $("status").textContent = note || "(данные обновляются раз в сутки)";
+  uiErr = null; uiNote = note; paintStatus();
   showDebug();
   render(); tables(); renderCal();
   setTimeout(load, Math.min(next - Date.now() + 5000, 2 ** 31 - 1));
 }
 
 function renderIntro() {
-  const S = CONFIG.strategy;
-  document.title = S.name + " — результаты";
-  const live = S.live || {};
-  $("rinst").textContent = live.name ? `(Фьючерс на ${live.name})` : "";   // что за инструмент — в строке заголовка результата
-  $("curInst").textContent = live.sym || "";
-  $("fixed").innerHTML = [[S.typeLabel, S.ledeMain], [S.executionLabel, S.execution]].map(c => `<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join("");   // статичные описания стратегии
-  const cells = [["Период", `<b id="period">—</b>`]].concat(S.specs.map(p => [p[0], `<b>${p[1]}</b>`]));
-  cells.push(["Условия сделки", S.terms.map(t => `<p class="sp"><i>${t[0]}</i><b>${t[1]}</b></p>`).join("")]);
+  const X = L(), live = CONFIG.live;
+  document.title = X.title;
+  $("rinst").textContent = X.rinst(live.name);   // что за инструмент — в строке заголовка результата
+  $("curInst").textContent = live.sym;
+  $("fixed").innerHTML = [[X.typeLabel, X.type], [X.execLabel, X.exec]].map(c => `<div><span>${c[0]}</span><b>${c[1]}</b></div>`).join("");   // статичные описания стратегии
+  const cells = [[X.periodLabel, `<b id="period">—</b>`]].concat(X.specs.map(p => [p[0], `<b>${p[1]}</b>`]));
+  cells.push([X.termsLabel, X.terms.map(t => `<p class="sp"><i>${t[0]}</i><b>${t[1]}</b></p>`).join("")]);
   $("cap").innerHTML = cells.map(c => `<div><span>${c[0]}</span>${c[1]}</div>`).join("");
-  const th = S.scaleTheses.map(t => `<div class="th"><span>${t[0]}</span><p>${t[1]}</p></div>`).join("");
-  const col = c => `<div class="uc"><div class="uh"><span>${c.title}</span><i>${c.note}</i></div>${c.rows.map(r => `<div class="ur"><span class="rl2">${r[0]}</span><span class="rt">${r[1].map(x => `<span class="ui">${x}</span>`).join("")}${r[2] ? `<span class="ui more">${r[2]}</span>` : ""}</span></div>`).join("")}</div>`;
-  $("insts").innerHTML = th + `<div class="us-t">${S.scaleCaption}</div><div class="ug">${S.scaleCols.map(col).join("")}</div>`;
+  const th = X.theses.map(t => `<div class="th"><span>${t[0]}</span><p>${t[1]}</p></div>`).join("");
+  const col = c => { const tx = X[c.key]; return `<div class="uc"><div class="uh"><span>${tx.title}</span><i>${tx.note}</i></div>${c.rows.map(r => `<div class="ur"><span class="rl2">${tx[r[0]]}</span><span class="rt">${r[1].map(x => `<span class="ui">${x}</span>`).join("")}${r[2] ? `<span class="ui more">${X.more}</span>` : ""}</span></div>`).join("")}</div>`; };
+  $("insts").innerHTML = th + `<div class="us-t">${X.scaleCaption}</div><div class="ug">${CONFIG.universe.map(col).join("")}</div>`;
 }
-renderIntro();
+function paintStatus() {   // строка под суммой и строка ошибки зависят от языка
+  const X = L();
+  if (uiErr) { $("status").textContent = ""; $("err").textContent = uiErr.key ? X.notes[uiErr.key] : X.errRead(uiErr.problem); }
+  else { $("err").textContent = ""; $("status").textContent = uiNote ? X.notes[uiNote] : X.upd; }
+  alignNote();
+}
+function applyLang() {
+  const X = L();
+  document.documentElement.lang = X.htmlLang;
+  document.querySelectorAll("[data-i]").forEach(e => { e.textContent = X[e.dataset.i]; });
+  document.querySelectorAll("[data-ia]").forEach(e => e.setAttribute("aria-label", X[e.dataset.ia]));
+  document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG ? "true" : "false"));
+  $("disc").textContent = X.disclaimer;
+  renderIntro();
+  if (days.length) { render(); tables(); renderCal(); }
+  paintStatus();
+}
+function setLang(l) {
+  if (!LANGS.includes(l) || l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem("es_lang", l); } catch (e) {}
+  applyLang();
+}
+$("lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
+applyLang();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignNote);
 document.addEventListener("click", e => { const b = $("instbox"); if (b && b.open && !b.contains(e.target)) b.open = false; });
 document.addEventListener("pointerdown", e => { if (!/_hit$/.test(e.target.id || "")) hideHover(); });   // касание вне графика убирает подсказки
 document.addEventListener("keydown", e => { const b = $("instbox"); if (e.key === "Escape" && b) b.open = false; });
-$("disc").textContent = CONFIG.disclaimer;
 load();
 </script>
 </body>
