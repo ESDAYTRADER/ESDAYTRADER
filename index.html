@@ -299,8 +299,8 @@ const CONFIG = {
   live: { sym: "ES", name: "E-mini S&P 500" },
   universe: [
     { key: "fut", rows: [["idx", ["NQ", "YM", "FDAX", "FESX"]], ["met", ["GC", "SI", "CL"]], ["fx", ["6E", "6B"]], ["bond", ["FGBL", "FBTP", "FOAT"]]] },
-    { key: "opt", rows: [["idx", ["SPX", "NDX", "RUT", "XSP"]], ["etf", ["SPY", "QQQ", "IWM", "XLF", "IBIT"]],
-      ["stk", ["NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AVGO", "AMD", "NFLX", "PLTR", "COIN", "MSTR", "MU", "INTC", "JPM", "BA", "ORCL"], true]] }
+    { key: "opt", rows: [["idx", ["SPX", "XSP"]], ["etf", ["SPY", "QQQ", "IWM"]],
+      ["stk", ["NVDA", "TSLA", "AAPL", "AMZN", "META", "MSFT", "GOOGL", "AVGO", "AMD", "MU"], true]] }
   ]
 };
 
@@ -344,7 +344,7 @@ const TX = {
     noTrades: "no trades", winDays: (w, n) => `Winning days ${w} of ${n}`, weeksN: n => `weeks · ${n}`, partial: "in progress",
     notes: { demoUrl: "Demo data. Paste the CSV link into CONFIG.sheetCsvUrl.", fetch: "Could not load the sheet. Check that it is published as CSV.", demo: "Demo data." },
     errRead: p => `Could not read the data from the sheet${p ? ": " + p : ""}. Open the page with ?debug for diagnostics.`,
-    disclaimer: "Results are obtained from retrospective testing (backtesting) on historical data and are not the results of actual trading. Such results have limitations: they are determined with hindsight and may not reflect the effects of slippage, liquidity, execution delays and other market conditions. Past performance is not indicative of future results. Trading futures involves a high level of risk, including the risk of losing all invested funds. The materials are for informational purposes only and do not constitute individual investment advice, an offer, or a solicitation to buy any financial instruments or services."
+    disclaimer: "Results are hypothetical: they show ideal execution of the strategy rules, recorded manually each trading day from market data. They are not the results of trading on a live account. Actual execution differs due to slippage, delays and trader discretion. Past performance is not indicative of future results. Trading futures involves a high level of risk, including the risk of losing all invested funds. The materials are for informational purposes only and do not constitute individual investment advice, an offer, or a solicitation to buy any financial instruments or services."
   },
   ru: {
     htmlLang: "ru", title: "ES Day Trader — результаты",
@@ -384,7 +384,7 @@ const TX = {
     noTrades: "нет сделок", winDays: (w, n) => `Прибыльных дней ${w} из ${n}`, weeksN: n => `недели · ${n}`, partial: "неполный",
     notes: { demoUrl: "Демо-данные. Вставьте ссылку на CSV в CONFIG.sheetCsvUrl.", fetch: "Не удалось загрузить таблицу. Проверьте, что лист опубликован в формате CSV.", demo: "Демо-данные." },
     errRead: p => `Не удалось прочитать данные из таблицы${p ? ": " + p : ""}. Откройте страницу с ?debug для диагностики.`,
-    disclaimer: "Результаты получены в ходе ретроспективного тестирования (бэктеста) на исторических данных и не являются результатами реальной торговли. Такие результаты имеют ограничения: они определены постфактум и могут не отражать влияние проскальзывания, ликвидности, задержек исполнения и иных рыночных условий. Прошлые результаты не гарантируют будущей доходности. Торговля фьючерсами сопряжена с высоким риском, включая риск потери всех вложенных средств. Материалы носят исключительно информационный характер и не являются индивидуальной инвестиционной рекомендацией, офертой или предложением приобрести какие-либо финансовые инструменты или услуги."
+    disclaimer: "Результаты модельные: они показывают идеальное исполнение правил стратегии, которое ежедневно фиксируется вручную по рыночным данным. Они не являются результатами торговли на реальном счёте. При фактическом исполнении результат отличается из-за проскальзывания, задержек и решений трейдера. Прошлые результаты не гарантируют будущей доходности. Торговля фьючерсами сопряжена с высоким риском, включая риск потери всех вложенных средств. Материалы носят исключительно информационный характер и не являются индивидуальной инвестиционной рекомендацией, офертой или предложением приобрести какие-либо финансовые инструменты или услуги."
   }
 };
 const LANGS = ["en", "ru"];
